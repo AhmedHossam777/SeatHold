@@ -10,7 +10,6 @@ import java.time.Instant;
 import java.time.ZoneOffset;
 
 @Configuration(proxyBeanMethods = false)
-@EnableConfigurationProperties(BookingProperties.class)
 public class BookingConfiguration {
 
 	@Bean

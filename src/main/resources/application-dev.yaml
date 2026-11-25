@@ -1,6 +1,2 @@
-spring:
-  application:
-    name: SeatHold
-
-booking:
-  hold-duration: 30s
+server:
+  port: 8080

@@ -1,0 +1,4 @@
+server:
+  port: 8081
+booking:
+  hold-duration: 2s

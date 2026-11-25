@@ -7,3 +7,9 @@ spring:
 
 booking:
   hold-duration: 5m
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
