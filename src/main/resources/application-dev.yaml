@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: SeatHold
+
+booking:
+  hold-duration: 30s

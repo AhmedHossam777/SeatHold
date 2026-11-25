@@ -1,0 +1,9 @@
+spring:
+  profiles:
+    active:
+      - dev
+  application:
+    name: SeatHold
+
+booking:
+  hold-duration: 5m
