@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController("/venues")
 public class VenueController {
-	public CatalogStore<Venue> store = new CatalogStore<>();
+	public CatalogStore<Venue> store = new CatalogStore<>("venue");
 
 	@PostMapping
 	public Venue create(@Valid @RequestBody Input input) {

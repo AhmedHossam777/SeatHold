@@ -1,5 +1,6 @@
 package com.example.seathold.catalog;
 
+import com.example.seathold.common.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -9,7 +10,10 @@ import java.util.function.LongFunction;
 
 public class CatalogStore<T> {
 	private final TreeMap<Long, T> rows = new TreeMap<>();
+	private final String resourceName;
 	private long nextId = 1;
+
+	public CatalogStore(String resourceName) {this.resourceName = resourceName;}
 
 	public synchronized T create(LongFunction<T> build) {
 		long id = nextId++;
@@ -21,7 +25,7 @@ public class CatalogStore<T> {
 	public synchronized T get(long id) {
 		T value = rows.get(id);
 		if (value == null) {
-			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Catalog entry does not exist");
+			throw new ResourceNotFoundException(resourceName, id);
 		}
 		return value;
 	}
@@ -33,10 +37,6 @@ public class CatalogStore<T> {
 	}
 
 	public synchronized Page<T> page(int page, int size) {
-		if (page < 0 || size < 1 || size > 100) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-							"page must be at least 0 and size must be between 1 and 100");
-		}
 		List<T> items = rows.values().stream().skip((long) page * size).limit(size).toList();
 		return new Page<>(items, page, size, rows.size());
 	}
