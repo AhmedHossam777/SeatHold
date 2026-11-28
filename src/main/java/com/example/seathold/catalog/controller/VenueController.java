@@ -1,36 +1,49 @@
 package com.example.seathold.catalog.controller;
 
+import com.example.seathold.catalog.dto.VenueRequest;
+import com.example.seathold.catalog.dto.VenueResponse;
+import com.example.seathold.catalog.service.VenueService;
+import com.example.seathold.common.dto.PageDto;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RestController("/venues")
+@RestController
+@RequestMapping("/venues")
+@RequiredArgsConstructor
 public class VenueController {
-	public CatalogStore<Venue> store = new CatalogStore<>("venue");
+	private final VenueService venueService;
 
 	@PostMapping
-	public Venue create(@Valid @RequestBody Input input) {
-		return store.create(id -> new Venue(id, input.name().strip()));
+	@ResponseStatus(HttpStatus.CREATED)
+	public VenueResponse create(@Valid @RequestBody VenueRequest input) {
+		return venueService.create(input);
 	}
 
 	@GetMapping
-	public CatalogStore.Page<Venue> list(@RequestParam(defaultValue = "0") int page,
-	                                     @RequestParam(defaultValue = "20") int size) {
-		return store.page(page, size);
+	public PageDto<VenueResponse> list(@RequestParam(defaultValue = "0") @Min(0) int page,
+	                                   @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+		return venueService.getAll(page, size);
 	}
 
 	@GetMapping("/{id}")
-	public Venue get(@PathVariable long id) {
-		return store.get(id);
+	public VenueResponse get(@PathVariable long id) {
+		return venueService.getOne(id);
 	}
 
 	@PutMapping("/{id}")
-	public Venue update(@PathVariable long id, @Valid @RequestBody Input input) {
-		return store.replace(id, new Venue(id, input.name().strip()));
+	public VenueResponse update(@PathVariable long id, @Valid @RequestBody VenueRequest input) {
+		return venueService.update(input, id);
 	}
 
-	public record Input(@NotBlank @Size(max = 120) String name) {}
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Void> delete(@PathVariable Long id) {
+		venueService.delete(id);
 
-	public record Venue(long id, String name) {}
+		return ResponseEntity.noContent().build();
+	}
 }

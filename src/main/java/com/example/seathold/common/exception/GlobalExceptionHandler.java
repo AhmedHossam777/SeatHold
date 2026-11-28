@@ -5,6 +5,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.MDC;
 import org.springframework.context.MessageSourceResolvable;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.*;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.method.ParameterValidationResult;
@@ -27,13 +29,15 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	// our own exception
 	@ExceptionHandler(AppException.class)
 	ProblemDetail handleAppException(AppException ex) {
-		HttpStatus status = ex.getErrorCode().status();
 		log.warn("Business error [{}]: {}", ex.getErrorCode(), ex.getMessage());
 
-		ProblemDetail pd = ProblemDetail.forStatusAndDetail(status, ex.getMessage());
-		pd.setTitle(status.getReasonPhrase());
-		pd.setProperty("code", ex.getErrorCode().name());
+		return problem(ex.getErrorCode(), ex.getMessage());
+	}
 
+	private ProblemDetail problem(ErrorCode code, String detail) {
+		ProblemDetail pd = ProblemDetail.forStatusAndDetail(code.status(), detail);
+		pd.setTitle(code.status().getReasonPhrase());
+		pd.setProperty("code", code.name());
 		return pd;
 	}
 
@@ -87,13 +91,30 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	private ResponseEntity<Object> validationProblem(
 					Exception ex, Map<String, List<String>> errors, WebRequest request) {
 
-		ProblemDetail pd = ProblemDetail.forStatusAndDetail(
-						HttpStatus.BAD_REQUEST, "Validation failed");
-		pd.setTitle(HttpStatus.BAD_REQUEST.getReasonPhrase());
-		pd.setProperty("code", ErrorCode.VALIDATION_FAILED.name());
+		ErrorCode code = ErrorCode.VALIDATION_FAILED;
+		ProblemDetail pd = problem(code, "Validation failed");
 		pd.setProperty("errors", errors);
 
-		return handleExceptionInternal(ex, pd, new HttpHeaders(), HttpStatus.BAD_REQUEST, request);
+		return handleExceptionInternal(ex, pd, new HttpHeaders(), code.status(), request);
+	}
+
+	// Database Exception handling
+	@ExceptionHandler(DataIntegrityViolationException.class)
+	ProblemDetail handleIntegrity(DataIntegrityViolationException ex) {
+		log.warn("Data integrity violation: {}", ex.getMostSpecificCause().getMessage());
+
+		if (DatabaseConstraint.UNIQUE.matches(ex)) {
+			return problem(ErrorCode.DUPLICATE_RESOURCE, "A resource with the same key already exists");
+		}
+		return problem(ErrorCode.DATA_CONFLICT, "The request conflicts with existing data");
+	}
+
+	@ExceptionHandler(OptimisticLockingFailureException.class)
+	ProblemDetail handlingOptimisticLocking(OptimisticLockingFailureException ex) {
+		log.warn("Optimistic lock failure: {}", ex.getMessage());
+
+		return problem(ErrorCode.CONCURRENT_MODIFICATION,
+				"The resource was modified by someone else. Reload and retry");
 	}
 
 	// this is for the framework error
@@ -115,10 +136,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler(Exception.class)
 	ProblemDetail handleUnexpected(Exception ex) {
 		log.error("Unhandled exception", ex);          // full stack trace, once
-		ProblemDetail pd = ProblemDetail.forStatusAndDetail(
-						HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred");
-		pd.setProperty("code", "INTERNAL_ERROR");
-		return pd;
+		return problem(ErrorCode.INTERNAL_ERROR, "An unexpected error occurred");
 	}
 
 }

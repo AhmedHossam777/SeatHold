@@ -11,7 +11,7 @@ public class EventRow extends CatalogRow {
 	@Column(nullable = false, length = 120)
 	String title;
 
-	@Column(name = "start_at", nullable = false)
+	@Column(name = "starts_at", nullable = false)
 	Instant startAt;
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
