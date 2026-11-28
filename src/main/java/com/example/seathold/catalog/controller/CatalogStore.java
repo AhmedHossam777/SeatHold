@@ -1,4 +1,4 @@
-package com.example.seathold.catalog;
+package com.example.seathold.catalog.controller;
 
 import com.example.seathold.common.exception.ResourceNotFoundException;
 import org.springframework.http.HttpStatus;

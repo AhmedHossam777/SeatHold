@@ -1,4 +1,4 @@
-package com.example.seathold.catalog;
+package com.example.seathold.catalog.controller;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;

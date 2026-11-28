@@ -1,9 +1,17 @@
 spring:
+  application:
+    name: seatHold
+  datasource:
+    url: "${DB_URL}"
+    username: "${DB_USER}"
+    password: "${DB_PASSWORD}"
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
   profiles:
     active:
       - dev
-  application:
-    name: SeatHold
 
 booking:
   hold-duration: 5m

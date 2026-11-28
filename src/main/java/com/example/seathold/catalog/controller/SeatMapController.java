@@ -1,4 +1,4 @@
-package com.example.seathold.catalog;
+package com.example.seathold.catalog.controller;
 
 import java.util.HashMap;
 import java.util.Map;
