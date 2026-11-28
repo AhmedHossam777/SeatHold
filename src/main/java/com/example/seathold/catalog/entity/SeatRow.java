@@ -1,14 +1,28 @@
 package com.example.seathold.catalog.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 
 @Entity
 @Table(name = "seats")
+@Getter
 public class SeatRow extends CatalogRow {
 	@Column(nullable = false, length = 30)
-	String label;
+	private String label;
 
 	@ManyToOne(optional = false, fetch = FetchType.LAZY)
-	@JoinColumn(name = "event_id")
-	EventRow event;
+	@JoinColumn(name = "event_id", nullable = false)
+	private EventRow event;
+
+	protected SeatRow() {
+	}
+
+	public SeatRow(String label, EventRow event) {
+		relabel(label);
+		this.event = event;
+	}
+
+	public void relabel(String label) {
+		this.label = label.strip();
+	}
 }

@@ -7,14 +7,28 @@ import java.time.Instant;
 
 @Entity
 @Table(name = "events")
+@Getter
 public class EventRow extends CatalogRow {
 	@Column(nullable = false, length = 120)
-	String title;
+	private String title;
 
 	@Column(name = "starts_at", nullable = false)
-	Instant startAt;
+	private Instant startAt;
 
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "venue_id")
-	VenueRow venue;
+	private VenueRow venue;
+
+	protected EventRow() {
+	}
+
+	public EventRow(String title, Instant startAt, VenueRow venue) {
+		updateDetails(title, startAt, venue);
+	}
+
+	public void updateDetails(String title, Instant startAt, VenueRow venue) {
+		this.title = title.strip();
+		this.startAt = startAt;
+		this.venue = venue;
+	}
 }

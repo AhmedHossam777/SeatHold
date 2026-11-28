@@ -1,7 +1,7 @@
 package com.example.seathold.catalog.controller;
 
-import com.example.seathold.catalog.dto.VenueRequest;
-import com.example.seathold.catalog.dto.VenueResponse;
+import com.example.seathold.catalog.dto.VenueRequestDto;
+import com.example.seathold.catalog.dto.VenueResponseDto;
 import com.example.seathold.catalog.service.VenueService;
 import com.example.seathold.common.dto.PageDto;
 import jakarta.validation.Valid;
@@ -20,23 +20,23 @@ public class VenueController {
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public VenueResponse create(@Valid @RequestBody VenueRequest input) {
+	public VenueResponseDto create(@Valid @RequestBody VenueRequestDto input) {
 		return venueService.create(input);
 	}
 
 	@GetMapping
-	public PageDto<VenueResponse> list(@RequestParam(defaultValue = "0") @Min(0) int page,
-	                                   @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+	public PageDto<VenueResponseDto> list(@RequestParam(defaultValue = "0") @Min(0) int page,
+	                                      @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
 		return venueService.getAll(page, size);
 	}
 
 	@GetMapping("/{id}")
-	public VenueResponse get(@PathVariable long id) {
+	public VenueResponseDto get(@PathVariable long id) {
 		return venueService.getOne(id);
 	}
 
 	@PutMapping("/{id}")
-	public VenueResponse update(@PathVariable long id, @Valid @RequestBody VenueRequest input) {
+	public VenueResponseDto update(@PathVariable long id, @Valid @RequestBody VenueRequestDto input) {
 		return venueService.update(input, id);
 	}
 

@@ -1,7 +1,7 @@
 package com.example.seathold.catalog.service;
 
-import com.example.seathold.catalog.dto.VenueRequest;
-import com.example.seathold.catalog.dto.VenueResponse;
+import com.example.seathold.catalog.dto.VenueRequestDto;
+import com.example.seathold.catalog.dto.VenueResponseDto;
 import com.example.seathold.catalog.entity.VenueRow;
 import com.example.seathold.catalog.repository.VenueRepository;
 import com.example.seathold.common.dto.PageDto;
@@ -26,28 +26,27 @@ public class VenueService {
 	}
 
 	@Transactional(readOnly = true)
-	public VenueResponse getOne(Long id) {
+	public VenueResponseDto getOne(Long id) {
 		VenueRow venueRow = required(id);
-		return VenueResponse.from(venueRow);
+		return VenueResponseDto.from(venueRow);
 	}
 
 	@Transactional(readOnly = true)
-	public PageDto<VenueResponse> getAll(int page, int size) {
+	public PageDto<VenueResponseDto> getAll(int page, int size) {
 		Page<VenueRow> venues = this.venueRepository.findAll(PageDto.request(page, size));
 
-		return PageDto.from(venues.map(VenueResponse::from));
+		return PageDto.from(venues.map(VenueResponseDto::from));
 	}
 
-	public VenueResponse create(VenueRequest venueRequest) {
-		VenueRow venueRow = new VenueRow();
-		venueRow.setName(venueRequest.name().strip());
-		return VenueResponse.from(venueRepository.save(venueRow));
+	public VenueResponseDto create(VenueRequestDto venueRequestDto) {
+		VenueRow venueRow = new VenueRow(venueRequestDto.name());
+		return VenueResponseDto.from(venueRepository.save(venueRow));
 	}
 
-	public VenueResponse update(VenueRequest venueRequest, Long id) {
+	public VenueResponseDto update(VenueRequestDto venueRequestDto, Long id) {
 		VenueRow row = required(id);
-		row.setName(venueRequest.name().strip());
-		return VenueResponse.from(row);
+		row.rename(venueRequestDto.name());
+		return VenueResponseDto.from(row);
 	}
 
 	public void delete(Long id) {
