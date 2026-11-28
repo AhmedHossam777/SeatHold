@@ -1,4 +1,4 @@
-package com.example.seathold.catalog.entity;
+package com.example.seathold.catalog.shared;
 
 import jakarta.persistence.*;
 import lombok.Getter;

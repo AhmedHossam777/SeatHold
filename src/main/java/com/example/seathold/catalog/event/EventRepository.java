@@ -1,6 +1,4 @@
-package com.example.seathold.catalog.repository;
-
-import com.example.seathold.catalog.entity.EventRow;
+package com.example.seathold.catalog.event;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

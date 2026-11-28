@@ -1,6 +1,4 @@
-package com.example.seathold.catalog.dto;
-
-import com.example.seathold.catalog.entity.EventRow;
+package com.example.seathold.catalog.event;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

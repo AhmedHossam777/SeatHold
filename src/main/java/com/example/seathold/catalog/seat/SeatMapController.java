@@ -1,8 +1,5 @@
-package com.example.seathold.catalog.controller;
+package com.example.seathold.catalog.seat;
 
-import com.example.seathold.catalog.dto.SeatRequestDto;
-import com.example.seathold.catalog.dto.SeatResponseDto;
-import com.example.seathold.catalog.service.SeatService;
 import com.example.seathold.common.dto.PageDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;

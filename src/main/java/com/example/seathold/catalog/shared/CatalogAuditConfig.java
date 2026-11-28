@@ -1,4 +1,4 @@
-package com.example.seathold.catalog.config;
+package com.example.seathold.catalog.shared;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;

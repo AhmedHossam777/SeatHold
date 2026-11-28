@@ -1,4 +1,4 @@
-package com.example.seathold.catalog.dto;
+package com.example.seathold.catalog.event;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

@@ -1,9 +1,5 @@
-package com.example.seathold.catalog.service;
+package com.example.seathold.catalog.venue;
 
-import com.example.seathold.catalog.dto.VenueRequestDto;
-import com.example.seathold.catalog.dto.VenueResponseDto;
-import com.example.seathold.catalog.entity.VenueRow;
-import com.example.seathold.catalog.repository.VenueRepository;
 import com.example.seathold.common.dto.PageDto;
 import com.example.seathold.common.exception.AppException;
 import com.example.seathold.common.exception.DatabaseConstraint;

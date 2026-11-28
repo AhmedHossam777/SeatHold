@@ -1,11 +1,8 @@
-package com.example.seathold.catalog.service;
+package com.example.seathold.catalog.seat;
 
-import com.example.seathold.catalog.dto.SeatRequestDto;
-import com.example.seathold.catalog.dto.SeatResponseDto;
-import com.example.seathold.catalog.entity.EventRow;
-import com.example.seathold.catalog.entity.SeatRow;
-import com.example.seathold.catalog.repository.EventRepository;
-import com.example.seathold.catalog.repository.SeatRepository;
+import com.example.seathold.catalog.event.EventRepository;
+import com.example.seathold.catalog.event.EventRow;
+
 import com.example.seathold.common.dto.PageDto;
 import com.example.seathold.common.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;

@@ -1,6 +1,4 @@
-package com.example.seathold.catalog.repository;
-
-import com.example.seathold.catalog.entity.SeatRow;
+package com.example.seathold.catalog.seat;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
