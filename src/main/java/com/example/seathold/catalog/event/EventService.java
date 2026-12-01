@@ -2,11 +2,11 @@ package com.example.seathold.catalog.event;
 
 import com.example.seathold.catalog.venue.VenueRepository;
 import com.example.seathold.catalog.venue.VenueRow;
-
 import com.example.seathold.common.dto.PageDto;
 import com.example.seathold.common.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,8 +29,16 @@ public class EventService {
 	}
 
 	@Transactional(readOnly = true)
-	public PageDto<EventResponseDto> list(int page, int size) {
-		Page<EventRow> events = eventRepository.findAll(PageDto.request(page, size));
+	public PageDto<EventResponseDto> list(String title, int page, int size) {
+		Pageable pageable = PageDto.request(page, size);
+
+		Page<EventRow> events;
+		if (title == null || title.isBlank()) {
+			events = eventRepository.findAll(pageable);
+		} else {
+			events = eventRepository.findByTitleContainingIgnoreCase((title.strip()), pageable);
+		}
+
 		return PageDto.from(events.map(EventResponseDto::from));
 	}
 

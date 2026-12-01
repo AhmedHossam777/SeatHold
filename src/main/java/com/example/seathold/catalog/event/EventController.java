@@ -22,9 +22,11 @@ public class EventController {
 	}
 
 	@GetMapping
-	public PageDto<EventResponseDto> list(@RequestParam(defaultValue = "0") @Min(0) int page,
-	                                      @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
-		return eventService.list(page, size);
+	public PageDto<EventResponseDto> list(
+					@RequestParam(required = false) String title,
+					@RequestParam(defaultValue = "0") @Min(0) int page,
+					@RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+		return eventService.list(title, page, size);
 	}
 
 	@GetMapping("/{id}")
