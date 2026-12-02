@@ -1,5 +1,8 @@
 package com.example.seathold.common.exception;
 
+import lombok.Getter;
+
+@Getter
 public class AppException extends RuntimeException {
 	private final ErrorCode errorCode;
 
@@ -11,9 +14,5 @@ public class AppException extends RuntimeException {
 	public AppException(ErrorCode code, String msg, Throwable cause) {
 		super(msg, cause);
 		this.errorCode = code;
-	}
-
-	public ErrorCode getErrorCode() {
-		return errorCode;
 	}
 }
