@@ -2,7 +2,6 @@ package com.example.seathold.catalog.event;
 
 import com.example.seathold.catalog.shared.CatalogRow;
 import com.example.seathold.catalog.venue.VenueRow;
-
 import jakarta.persistence.*;
 import lombok.Getter;
 
@@ -12,6 +11,9 @@ import java.time.Instant;
 @Table(name = "events")
 @Getter
 public class EventRow extends CatalogRow {
+	@Column(name = "owner_id", nullable = false, updatable = false)
+	private Long ownerId;
+
 	@Column(nullable = false, length = 120)
 	private String title;
 
@@ -25,7 +27,8 @@ public class EventRow extends CatalogRow {
 	protected EventRow() {
 	}
 
-	public EventRow(String title, Instant startAt, VenueRow venue) {
+	public EventRow(String title, Instant startAt, VenueRow venue, long ownerId) {
+		this.ownerId = ownerId;
 		updateDetails(title, startAt, venue);
 	}
 

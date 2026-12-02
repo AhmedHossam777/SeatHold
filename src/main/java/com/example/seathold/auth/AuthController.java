@@ -24,13 +24,14 @@ public class AuthController {
 	}
 
 	@PostMapping("/refresh")
-	public ResponseEntity<AuthDtos.Tokens> refresh(@RequestBody AuthDtos.Refresh refreshDto) {
+	public ResponseEntity<AuthDtos.Tokens> refresh(@Valid @RequestBody AuthDtos.Refresh refreshDto) {
 		AuthDtos.Tokens tokens = authService.refresh(refreshDto);
 		return response(tokens);
 	}
 
-	//TODO what does that cacheControl do?
 	private ResponseEntity<AuthDtos.Tokens> response(AuthDtos.Tokens tokens) {
+		// this cache method tells the browser, any proxy, and any CDN between your server and the client not to save
+		// a copy of the response anywhere, not in memory, not on disk, not in a shared cache.
 		return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(tokens);
 	}
 }

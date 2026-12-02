@@ -4,6 +4,8 @@ import com.example.seathold.catalog.venue.VenueRepository;
 import com.example.seathold.catalog.venue.VenueRow;
 import com.example.seathold.common.dto.PageDto;
 import com.example.seathold.common.exception.ResourceNotFoundException;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class EventService {
 	private final VenueRepository venueRepository;
 	private final EventRepository eventRepository;
+	private final EventWriteAccess writeAccess;
 
 	private EventRow required(long id) {
 		return eventRepository.findById(id).orElseThrow(() ->
@@ -42,24 +45,27 @@ public class EventService {
 		return PageDto.from(events.map(EventResponseDto::from));
 	}
 
-	public EventResponseDto create(EventRequestDto dto) {
+	@PreAuthorize("hasAnyRole('ORGANIZER','ADMIN')")
+	public EventResponseDto create(EventRequestDto dto, long ownerId) {
 		VenueRow venue = venueRepository.findById(dto.venueId())
 		                                .orElseThrow(() -> new ResourceNotFoundException("venue", dto.venueId()));
-		EventRow event = new EventRow(dto.title(), dto.startAt(), venue);
+		EventRow event = new EventRow(dto.title(), dto.startAt(), venue, ownerId);
 		return EventResponseDto.from(eventRepository.save(event));
 	}
 
-	public EventResponseDto update(EventRequestDto dto, Long id) {
+	@PreAuthorize("hasAnyRole('ORGANIZER','ADMIN')")
+	public EventResponseDto update(EventRequestDto dto, Long id, JwtAuthenticationToken caller) {
+		EventRow event = writeAccess.require(id, caller);
 		VenueRow venue = venueRepository.findById(dto.venueId())
 		                                .orElseThrow(() -> new ResourceNotFoundException("venue", dto.venueId()));
 
-		EventRow event = required(id);
 		event.updateDetails(dto.title(), dto.startAt(), venue);
 		return EventResponseDto.from(event);
 	}
 
-	public void delete(Long id) {
-		EventRow eventRow = required(id);
+	@PreAuthorize("hasAnyRole('ORGANIZER','ADMIN')")
+	public void delete(Long id, JwtAuthenticationToken caller) {
+		EventRow eventRow = writeAccess.require(id, caller);
 		eventRepository.delete(eventRow);
 	}
 

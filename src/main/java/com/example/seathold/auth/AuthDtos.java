@@ -6,7 +6,7 @@ public class AuthDtos {
 	private AuthDtos() {}
 
 	public record Register(@NotBlank @Email @Size(max = 254) String email,
-	                       @NotNull @Size(min = 12, max = 128) String password) {}
+	                       @NotBlank @Size(min = 12, max = 128) String password) {}
 
 	public record Login(@NotBlank @Email @Size(max = 254) String email,
 	                    @NotBlank @Size(max = 128) String password) {}

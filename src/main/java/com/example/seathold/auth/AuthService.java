@@ -1,6 +1,8 @@
 package com.example.seathold.auth;
 
-import com.example.seathold.common.exception.AuthException;
+import com.example.seathold.common.exception.AppException;
+import com.example.seathold.common.exception.ErrorCode;
+import com.example.seathold.common.exception.UnauthorizedException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.stereotype.Service;
@@ -45,7 +47,7 @@ public class AuthService {
 	@Transactional
 	public void register(AuthDtos.Register registerDto) {
 		int inserted = accounts.register(email(registerDto.email()), passwords.encode(registerDto.password()));
-		if (inserted == 0) throw new AuthException.UnAuthorizedException("User with provided email already exists");
+		if (inserted == 0) throw new AppException(ErrorCode.DUPLICATE_RESOURCE, "Email already registered");
 	}
 
 	@Transactional
@@ -56,7 +58,7 @@ public class AuthService {
 						account.map(a -> a.passwordHash).orElse(dummyHash));
 
 		if (account.isEmpty() || !matches)
-			throw new AuthException.UnAuthorizedException("Invalid credentials");
+			throw new UnauthorizedException("Invalid credentials");
 
 		// add family every new login
 		Instant now = Instant.now();
@@ -71,7 +73,7 @@ public class AuthService {
 		// @transactional annotation, the error that we throw will make the transaction rollback, and we don't want that,
 		// we want to commit and then throw exception
 		Optional<AuthDtos.Tokens> tokens = transactions.execute(status -> rotate(tokenDigest));
-		return tokens.orElseThrow(() -> new AuthException.UnAuthorizedException("Invalid refresh token"));
+		return tokens.orElseThrow(() -> new UnauthorizedException("Invalid refresh token"));
 	}
 
 	private Optional<AuthDtos.Tokens> rotate(String tokenDigest) {

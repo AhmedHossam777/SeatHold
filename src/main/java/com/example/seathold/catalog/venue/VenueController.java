@@ -1,5 +1,6 @@
 package com.example.seathold.catalog.venue;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import com.example.seathold.common.dto.PageDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 public class VenueController {
 	private final VenueService venueService;
 
+	@SecurityRequirement(name = "bearerAuth")
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
 	public VenueResponseDto create(@Valid @RequestBody VenueRequestDto input) {
@@ -32,11 +34,13 @@ public class VenueController {
 		return venueService.getOne(id);
 	}
 
+	@SecurityRequirement(name = "bearerAuth")
 	@PutMapping("/{id}")
 	public VenueResponseDto update(@PathVariable long id, @Valid @RequestBody VenueRequestDto input) {
 		return venueService.update(input, id);
 	}
 
+	@SecurityRequirement(name = "bearerAuth")
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Void> delete(@PathVariable Long id) {
 		venueService.delete(id);

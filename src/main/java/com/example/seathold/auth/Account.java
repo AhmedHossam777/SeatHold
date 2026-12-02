@@ -8,10 +8,12 @@ public class Account {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	Long id;
+	@Column(unique = true, name = "email")
 	String email;
 	@Column(name = "password_hash")
 	String passwordHash;
 	@Enumerated(EnumType.STRING)
 	Role role;
+
 	public enum Role {CUSTOMER, ORGANIZER, ADMIN}
 }
