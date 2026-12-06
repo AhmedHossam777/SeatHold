@@ -69,6 +69,7 @@ public class SecurityConfig {
 										.requestMatchers(HttpMethod.GET, "/venues", "/venues/**", "/events", "/events/**",
 														"/actuator/health", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 										.requestMatchers("/venues", "/venues/**").hasRole("ADMIN")
+										.requestMatchers(HttpMethod.POST, "/events/{eventId}/holds").hasRole("CUSTOMER")
 										.requestMatchers("/events", "/events/**").hasAnyRole("ADMIN", "ORGANIZER")
 										.anyRequest().denyAll()
 						)

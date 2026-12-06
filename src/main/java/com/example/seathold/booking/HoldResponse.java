@@ -1,7 +1,7 @@
 package com.example.seathold.booking;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
-record HoldResponse(UUID eventSeatId, Instant expiresAt) {}
-
+public record HoldResponse(UUID holdId, List<Long> seatIds, Instant expiresAt) {}

@@ -26,7 +26,7 @@ public class SeatRow extends CatalogRow {
 	@Setter
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "hold_id")
-	private HoldRow holdId;
+	private HoldRow holdRow;
 
 	protected SeatRow() {
 	}

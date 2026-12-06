@@ -30,7 +30,7 @@ public class HoldRow {
 	@JoinColumn(name = "event_id", nullable = false)
 	private EventRow event;
 
-	@OneToMany(mappedBy = "currentHold", fetch = FetchType.LAZY)
+	@OneToMany(mappedBy = "holdRow", fetch = FetchType.LAZY)
 	private List<SeatRow> heldSeats = new ArrayList<>();
 
 	protected HoldRow() {}
@@ -42,7 +42,7 @@ public class HoldRow {
 	}
 
 	public void claim(SeatRow seat) {
-		seat.setHoldId(this);
+		seat.setHoldRow(this);
 		heldSeats.add(seat);
 	}
 }

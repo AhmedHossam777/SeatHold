@@ -1,6 +1,6 @@
-CREATE TABLE seat_holds
+CREATE TABLE seat_hold
 (
-    id          BIGINT PRIMARY KEY,
+    id          UUID PRIMARY KEY,
     event_id    BIGINT      NOT NULL REFERENCES events (id) ON DELETE CASCADE,
     customer_id BIGINT      NOT NULL REFERENCES app_account (id) ON DELETE CASCADE,
     expires_at  timestamptz NOT NULL,
