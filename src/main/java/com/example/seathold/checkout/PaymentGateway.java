@@ -14,7 +14,7 @@ import java.util.UUID;
 public class PaymentGateway {
 	private final RestClient http;
 
-	public PaymentGateway(@Value("${checkout.gateway-url:<http://127.0.0.1:8091>}") String url) {
+	public PaymentGateway(@Value("${checkout.gateway-url:http://127.0.0.1:8091}") String url) {
 		var requests = new SimpleClientHttpRequestFactory();
 		requests.setConnectTimeout(2000);
 		requests.setReadTimeout(3000);
