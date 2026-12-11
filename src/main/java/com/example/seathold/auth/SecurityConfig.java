@@ -70,6 +70,7 @@ public class SecurityConfig {
 										.permitAll()
 										.requestMatchers(HttpMethod.GET, "/events/{eventId}/summary", "/events/{eventId}/seat-map")
 										.permitAll()
+										.requestMatchers(HttpMethod.POST, "/checkout").hasRole("CUSTOMER")
 										.requestMatchers(HttpMethod.GET, "/venues", "/venues/**", "/events", "/events/**",
 														"/actuator/health", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**")
 										.permitAll()

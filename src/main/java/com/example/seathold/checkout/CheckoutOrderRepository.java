@@ -13,8 +13,6 @@ import java.util.UUID;
 
 public interface CheckoutOrderRepository extends JpaRepository<CheckoutOrder, UUID> {
 
-	Optional<CheckoutOrder> findByClientKeyAndCustomerId(UUID clientKey, long customerId);
-
 	// FOR UPDATE locks the matching seat rows until the transaction commits or rolls back
 	@Query(value = """
 					SELECT checkout_state FROM seats
@@ -69,4 +67,6 @@ public interface CheckoutOrderRepository extends JpaRepository<CheckoutOrder, UU
 					WHERE hold_id = :holdId AND checkout_state = 'CHECKOUT'
 					""", nativeQuery = true)
 	int resolveSeats(@Param("holdId") UUID holdId, @Param("paid") boolean paid);
+
+	Optional<CheckoutOrder> findByCustomerIdAndClientKey(long customerId, UUID clientKey);
 }
