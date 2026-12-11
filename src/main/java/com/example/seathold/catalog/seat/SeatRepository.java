@@ -44,21 +44,21 @@ public interface SeatRepository extends JpaRepository<SeatRow, Long> {
 					WITH expired AS (
 					    SELECT s.id, s.hold_id
 					    FROM seats s JOIN seat_hold h ON h.id = s.hold_id
-					    WHERE h.expires_at <= statement_timestamp()
+					    WHERE h.expires_at <= statement_timestamp() AND s.checkout_state = 'OPEN'
 					    ORDER BY s.id
 					    LIMIT 200
 					    FOR UPDATE OF s SKIP LOCKED
 					)
 					UPDATE seats s SET hold_id = NULL, version = s.version + 1
 					FROM expired e
-					WHERE s.id = e.id AND s.hold_id = e.hold_id
+					WHERE s.id = e.id AND s.hold_id = e.hold_id AND s.checkout_state = 'OPEN'
 					""", nativeQuery = true)
 	int releaseExpiredBatch();
 
 	// this checks if there is any expired seats holds
 	@Query(value = """
 					select exists(select 1 from seat_hold h join seats s on s.hold_id=h.id
-					              where h.expires_at <= statement_timestamp())
+					              where h.expires_at <= statement_timestamp() and s.checkout_state = 'OPEN')
 					""", nativeQuery = true)
 	boolean hasExpiredSeats();
 }

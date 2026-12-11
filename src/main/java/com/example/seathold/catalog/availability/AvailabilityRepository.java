@@ -37,9 +37,12 @@ public class AvailabilityRepository {
 	public Document seats(long id, Instant now) {
 		return db.queryForObject("""
 						select coalesce(jsonb_agg(jsonb_build_object('id',s.id,'label',s.label,
-						    'state',case when h.expires_at > ? then 'HELD' else 'AVAILABLE' end)
+						    'state',case
+						    when s.checkout_state = 'SOLD' then 'SOLD'
+						    when s.checkout_state = 'CHECKOUT' or h.expires_at > ? then 'HELD'
+						    else 'AVAILABLE' end)
 						    order by s.id) filter(where s.id is not null),'[]'::jsonb)::text,
-						    min(h.expires_at) filter(where h.expires_at > ?)
+						    min(h.expires_at) filter(where s.checkout_state = 'OPEN' and h.expires_at > ?)
 						from events e left join seats s on s.event_id=e.id
 						left join seat_hold h on h.id=s.hold_id where e.id=? group by e.id
 						""", (rs, i) -> {

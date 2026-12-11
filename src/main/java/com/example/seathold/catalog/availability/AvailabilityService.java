@@ -24,7 +24,7 @@ public class AvailabilityService {
 	public String summary(long eventId) {
 		try {
 			var snapshot = repo.snapshot(eventId);
-			String key = "seathold:m5:v2:SUMMARY:" + eventId + ":" + snapshot.summaryRevision();
+			String key = "seathold:m6:v1:SUMMARY:" + eventId + ":" + snapshot.summaryRevision();
 			return cachedOrLoad(key, snapshot.now(), () -> repo.summary(eventId));
 		} catch (EmptyResultDataAccessException missing) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event does not exist");
@@ -34,7 +34,7 @@ public class AvailabilityService {
 	public String seats(long eventId) {
 		try {
 			var snapshot = repo.snapshot(eventId);
-			String key = "seathold:m5:v2:SEATS:" + eventId + ":" + snapshot.seatRevision();
+			String key = "seathold:m6:v1:SEATS:" + eventId + ":" + snapshot.seatRevision();
 			return cachedOrLoad(key, snapshot.now(), () -> repo.seats(eventId, snapshot.now()));
 		} catch (EmptyResultDataAccessException missing) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Event does not exist");

@@ -28,6 +28,9 @@ public class SeatRow extends CatalogRow {
 	@JoinColumn(name = "hold_id")
 	private HoldRow holdRow;
 
+	@Column(name = "checkout_state", insertable = false, updatable = false)
+	private String checkoutState;
+
 	protected SeatRow() {
 	}
 
@@ -38,5 +41,9 @@ public class SeatRow extends CatalogRow {
 
 	public void relabel(String label) {
 		this.label = label.strip();
+	}
+
+	public boolean canBeHeld() {
+		return "OPEN".equals(checkoutState);
 	}
 }
